@@ -12,23 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Local environment files and secrets
-.env
-.env.*
-!.env.example
-!.env.*.example
-*.pem
-*.key
-*.p12
-*.pfx
-secrets/
-
-# Test and build output
-coverage/
-*.tsbuildinfo
-
-node_modules/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
