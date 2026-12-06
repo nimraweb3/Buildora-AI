@@ -13,7 +13,7 @@ export function AuthLayout() {
 export function GuestLayout() {
     const { user, loadingUser } = useAppContext()
     if (loadingUser) return <Loading />
-    if (!user) return <Navigate to="/" replace />
+    if (user) return <Navigate to="/" replace />
     return <Outlet />
 }
 
