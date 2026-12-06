@@ -12,7 +12,7 @@ export function AppContextProvider({ children }) {
 
     return (
 
-        <AppContext.Provider value={{}}>
+        <AppContext.Provider value={{ user, loadingUser }}>
 
             {children}
         </AppContext.Provider>

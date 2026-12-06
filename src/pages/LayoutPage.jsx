@@ -1,14 +1,20 @@
 import React from 'react'
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
+import Loading from '../components/Loading.jsx'
+import { useAppContext } from '../context/AppContext.jsx'
 
-const LayoutPage = () => {
-    return (
-        <>
-            <div>LayoutPage</div>
-            <Outlet />
-        </>
-    )
-
+export function AuthLayout() {
+    const { user, loadingUser } = useAppContext()
+    if (loadingUser) return <Loading />
+    if (!user) return <Navigate to="/login" replace />
+    return <Outlet />
 }
 
-export default LayoutPage
+export function GuestLayout() {
+    const { user, loadingUser } = useAppContext()
+    if (loadingUser) return <Loading />
+    if (!user) return <Navigate to="/" replace />
+    return <Outlet />
+}
+
+
