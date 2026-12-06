@@ -5,6 +5,7 @@ import { GuestLayout, AuthLayout } from './pages/LayoutPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import BuilderPage from './pages/BuilderPage.jsx'
 import PreviewPage from './pages/PreviewPage.jsx'
+import Navigate from 'react-router-dom'
 
 
 const App = () => {
@@ -24,6 +25,9 @@ const App = () => {
         <Route path='/preview/:id' element={<PreviewPage />} />
       </Route>
 
+
+      {/* Catch All */}
+      <Route path='*' element={<Navigate to="/" replace />}></Route>
     </Routes>
   )
 }
