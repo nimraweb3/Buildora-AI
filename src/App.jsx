@@ -1,12 +1,10 @@
 import React from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import AuthPage from './pages/AuthPage.jsx'
 import { GuestLayout, AuthLayout } from './pages/LayoutPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import BuilderPage from './pages/BuilderPage.jsx'
 import PreviewPage from './pages/PreviewPage.jsx'
-import Navigate from 'react-router-dom'
-
 
 const App = () => {
   return (

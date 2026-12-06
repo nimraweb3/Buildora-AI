@@ -1,7 +1,5 @@
-import { createContext, useState, useContext } from "react";
-
-import { useEffect } from "react";
-import { api } from "../Api/api.js";
+import { createContext, useContext, useEffect, useState } from "react";
+import api from "../Api/api.js";
 
 
 const AppContext = createContext(undefined);
@@ -16,20 +14,25 @@ export function AppContextProvider({ children }) {
 
     // Auth Actions
 
-    const checkSession = async () => {
-        try {
-            const { data } = await api.get("/api/auth/me");
-            // setUser(data.user);
-        } catch (error) {
-            setUser(null)
-        } finally {
-            setLoadingUser(false)
-        }
-    }
-
     useEffect(() => {
-        checkSession()
-    }, [checkSession])
+        let isMounted = true;
+
+        const checkSession = async () => {
+            try {
+                const { data } = await api.get("/api/auth/me");
+                if (isMounted) setUser(data.user);
+            } catch {
+                if (isMounted) setUser(null);
+            } finally {
+                if (isMounted) setLoadingUser(false);
+            }
+        };
+
+        checkSession();
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
 
 
